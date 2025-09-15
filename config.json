@@ -1,0 +1,51 @@
+{
+  "airport_code": "DEL",
+  "airport_name": "Indira Gandhi International Airport, Delhi",
+  "data_directory": "data",
+  "simulation_mode": true,
+  "modules": {
+    "security_checkpoint": true,
+    "resource_allocation": true,
+    "dashboard": true,
+    "baggage_tracking": true,
+    "flight_management": false,
+    "staff_management": false
+  },
+  "dashboard": {
+    "port": 5000,
+    "refresh_interval": 30,
+    "default_view": "overview"
+  },
+  "airport": {
+    "terminals": ["T1", "T2", "T3"],
+    "security_checkpoints": 8,
+    "baggage_carousels": 12,
+    "check_in_counters": 120
+  },
+  "simulation": {
+    "duration": 60,
+    "passenger_rate": {
+      "peak": 30,
+      "normal": 15,
+      "low": 5
+    },
+    "peak_hours": ["06:00-10:00", "16:00-20:00"],
+    "scenarios": ["normal", "high_volume", "security_incident", "equipment_failure"]
+  },
+  "security": {
+    "officer_shift_duration": 8,
+    "min_officers_per_checkpoint": 3,
+    "max_wait_time_minutes": 15,
+    "alert_threshold_minutes": 10
+  },
+  "resource_allocation": {
+    "default_algorithm": "composite",
+    "optimization_interval_minutes": 15,
+    "lookahead_hours": 4
+  },
+  "logging": {
+    "level": "INFO",
+    "file_rotation": "daily",
+    "retention_days": 30
+  }
+}

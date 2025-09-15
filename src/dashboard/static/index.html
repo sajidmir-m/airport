@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Airport Dashboard</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-plane"></i>
+            <h1>AI Smart Airport Dashboard</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/" class="active"><i class="fas fa-tachometer-alt"></i> Airports</a></li>
+                <li><a href="/settings"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><button id="theme-toggle" class="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Notification System -->
+        <div id="notification-container" class="notification-container"></div>
+        
+        <!-- Airport Selection Section -->
+        <section id="airport-selection" class="airport-selection">
+            <div class="section-header">
+                <h2>Select Airport Dashboard</h2>
+                <p>Choose an airport to view its real-time operations dashboard</p>
+            </div>
+            <div id="airport-grid" class="airport-grid">
+                <!-- Airport cards will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Dashboard Section (initially hidden) -->
+        <div class="dashboard-section" id="dashboard-section" style="display: none;">
+            <div class="dashboard-header">
+                <div class="dashboard-title">
+                    <button id="back-to-airports" class="btn secondary"><i class="fas fa-arrow-left"></i> Back to Airports</button>
+                    <h2 id="dashboard-name">Airport Dashboard</h2>
+                    <p id="dashboard-description"></p>
+                </div>
+                <div class="dashboard-actions">
+                    <button id="refresh-btn" class="btn secondary"><i class="fas fa-sync"></i> Refresh</button>
+                    <button id="fullscreen-btn" class="btn secondary"><i class="fas fa-expand"></i> Fullscreen</button>
+                </div>
+            </div>
+
+            <div class="dashboard-container">
+                <div id="widgets-container" class="widgets-grid">
+                    <!-- Widgets will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Widget Templates -->
+        <template id="chart-widget-template">
+            <div class="widget chart-widget">
+                <div class="widget-header">
+                    <h3 class="widget-title"></h3>
+                    <div class="widget-actions">
+                        <button class="widget-refresh-btn widget-action-btn"><i class="fas fa-sync"></i> Refresh</button>
+                        <button class="widget-fullscreen-btn widget-action-btn"><i class="fas fa-expand"></i> Fullscreen</button>
+                    </div>
+                </div>
+                <div class="widget-content">
+                    <div class="chart-container"></div>
+                </div>
+            </div>
+        </template>
+
+        <template id="table-widget-template">
+            <div class="widget table-widget">
+                <div class="widget-header">
+                    <h3 class="widget-title"></h3>
+                    <div class="widget-actions">
+                        <button class="widget-refresh-btn widget-action-btn"><i class="fas fa-sync"></i> Refresh</button>
+                        <button class="widget-fullscreen-btn widget-action-btn"><i class="fas fa-expand"></i> Fullscreen</button>
+                    </div>
+                </div>
+                <div class="widget-content">
+                    <div class="table-container">
+                        <table>
+                            <thead></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <template id="metric-widget-template">
+            <div class="widget metric-widget">
+                <div class="widget-header">
+                    <h3 class="widget-title"></h3>
+                    <div class="widget-actions">
+                        <button class="widget-refresh-btn widget-action-btn"><i class="fas fa-sync"></i> Refresh</button>
+                        <button class="widget-fullscreen-btn widget-action-btn"><i class="fas fa-expand"></i> Fullscreen</button>
+                    </div>
+                </div>
+                <div class="widget-content">
+                    <div class="metric-container">
+                        <div class="metric-value"></div>
+                        <div class="metric-label"></div>
+                        <div class="metric-change">
+                            <span class="change-icon"></span>
+                            <span class="change-value"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <template id="baggage-tracking-template">
+            <div class="widget baggage-tracking-widget">
+                <div class="widget-header">
+                    <h3 class="widget-title">Baggage Tracking - Conveyor Belts</h3>
+                    <div class="widget-actions">
+                        <button class="widget-refresh-btn widget-action-btn"><i class="fas fa-sync"></i> Refresh</button>
+                        <button class="widget-fullscreen-btn widget-action-btn"><i class="fas fa-expand"></i> Fullscreen</button>
+                    </div>
+                </div>
+                <div class="widget-content">
+                    <div class="conveyor-belts-container">
+                        <div class="belt-status-grid" id="belt-status-grid">
+                            <!-- Belt status will be loaded here -->
+                        </div>
+                        <div class="baggage-movements" id="baggage-movements">
+                            <!-- Baggage movements will be shown here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Fullscreen Modal -->
+        <div id="fullscreen-modal" class="fullscreen-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title"></h3>
+                    <button class="close-modal"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="modal-body" id="modal-body">
+                    <!-- Fullscreen content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
